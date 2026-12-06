@@ -138,10 +138,14 @@ not the upstream defaults, supply physical docking geometry and overrides.
 
 HelixScreen v1.0.5 (`curl -sSL https://releases.helixscreen.org/install.sh | sh`, systemd service `helixscreen`, install dir
 `~/helixscreen`, config dir `~/printer_data/config/helixscreen/`, Moonraker update-manager entry) drives the 800x480 HDMI-A-2
-panel. KlipperScreen is not installed (`KlipperScreen.conf` in this repo is unused). The panel is mounted upside down:
-`display.rotate: 180` in `~/helixscreen/config/settings.json` (software rotation; DRM has no hardware rotation here). That
-file lives in the install dir and is not in the git backup. The USB touch controller is a QDtech MPI5001 (`event4`); it can
-enumerate late, so `sudo systemctl restart helixscreen` after replugging it. The printer type is left unset for the user to
+panel. KlipperScreen is not installed (`KlipperScreen.conf` in this repo is unused). Rotation is `display.rotate: 0` in
+`~/helixscreen/config/settings.json` (changed from 180 on 2026-12-06; software rotation is the only option because DRM has no
+hardware rotation here). That file lives in the install dir and is not in the git backup. The USB touch controller is a
+QDtech MPI5001 (`event4`, USB 0484:5750) inside the panel; it enumerates minutes after the Pi boots (2026-12-06: Pi up 09:34:50,
+touch at 09:37:19), and HelixScreen binds its touch device only once at start, so it fell back to the HDMI audio jack
+(`event3`) and touch did nothing. `/etc/udev/rules.d/98-helixscreen-touch-restart.rules` (on the Pi only, not in git) runs
+`systemctl --no-block try-restart helixscreen.service` when the touchscreen appears; expect one UI blink on a late boot. Manual
+fix if it ever recurs: `sudo systemctl restart helixscreen`. Not yet verified across a cold boot. The printer type is left unset for the user to
 choose on the first-run wizard. The polkit power-off/reboot rule failed to install, so on-screen Shutdown/Reboot may be refused.
 
 ## Stepper buzz results (2026-10-20)
