@@ -6,9 +6,6 @@ if 'Z' in requested:
         if axis not in printer['toolhead']['homed_axes']:
             requested.add(axis.upper())
 accel = printer['toolhead']['max_accel']
-settings = printer['configfile']['settings']
-x_current = settings['tmc5160 stepper_x']['run_current']
-y_current = settings['tmc5160 stepper_y']['run_current']
 emit('SAVE_GCODE_STATE NAME=_TRIZERO_HOME')
 try:
     emit('G90')
@@ -24,17 +21,9 @@ try:
         emit('G1 Z%s F600' % v['z_hop'])
     for axis in ('X','Y'):
         if axis in requested:
-            current = v[axis.lower()+'_current']
-            # CoreXY homing uses both motor currents, then restores both on every exit.
-            emit('SET_TMC_CURRENT STEPPER=stepper_x CURRENT=%s' % current)
-            emit('SET_TMC_CURRENT STEPPER=stepper_y CURRENT=%s' % current)
-            emit('G4 P300')
             emit('G28 '+axis)
             emit('G1 %s59 F6000' % axis)
             emit('M400')
-            emit('SET_TMC_CURRENT STEPPER=stepper_x CURRENT=%s' % x_current)
-            emit('SET_TMC_CURRENT STEPPER=stepper_y CURRENT=%s' % y_current)
-            emit('G4 P300')
     if 'Z' in requested:
         emit('DEPLOY_PROBE')
         emit('G1 X77 Y48 F6000')  # Probe at bed center (60,60), offsets (-17,+12).
@@ -42,7 +31,5 @@ try:
         emit('G1 Z15 F600')
         emit('STOW_PROBE')
 finally:
-    emit('SET_TMC_CURRENT STEPPER=stepper_x CURRENT=%s' % x_current)
-    emit('SET_TMC_CURRENT STEPPER=stepper_y CURRENT=%s' % y_current)
     emit('RESTORE_GCODE_STATE NAME=_TRIZERO_HOME')
     emit('SET_VELOCITY_LIMIT ACCEL=%s' % accel)
