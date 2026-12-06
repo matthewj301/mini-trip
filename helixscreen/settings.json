@@ -1,0 +1,369 @@
+{
+  "active_printer_id": "default",
+  "config_version": 36,
+  "dark_mode": true,
+  "display": {
+    "bed_mesh_render_mode": 0,
+    "dim_brightness": 30,
+    "dim_sec": 600,
+    "drm_device": "",
+    "gcode_render_mode": 0,
+    "glass_probe": {
+      "board": "egl/4c/100bm/800x480/32bpp",
+      "frame_ms": 6.351684,
+      "passed": false,
+      "version": "1.1.2 (c778a89)"
+    },
+    "gpu_3d_blocked": false,
+    "gpu_blur_blocked": false,
+    "rotate": 0,
+    "sleep_sec": 3600,
+    "theme": "material_design_copy",
+    "time_format": 1,
+    "timezone": "America/Chicago"
+  },
+  "gcode_viewer": {
+    "tube_sides": 4
+  },
+  "input": {
+    "calibration": {
+      "a": 0.9811794757843018,
+      "b": -0.012070748955011368,
+      "c": 20.00074005126953,
+      "d": -0.035953588783741,
+      "e": 0.9775952100753784,
+      "f": 13.674838066101074,
+      "rotation": 180,
+      "valid": true
+    },
+    "long_press_time": 500,
+    "scroll_guard": true,
+    "scroll_limit": 5,
+    "scroll_throw": 25,
+    "touch_device": "",
+    "touch_range": {
+      "max_x": 0,
+      "max_y": 0,
+      "min_x": 0,
+      "min_y": 0,
+      "swap_axes": false,
+      "valid": false
+    }
+  },
+  "language": "en",
+  "log_path": "/tmp/helixscreen.log",
+  "motion": {
+    "jog_mode": 1
+  },
+  "printers": {
+    "default": {
+      "default_macros": {
+        "cooldown": "SET_HEATER_TEMPERATURE HEATER=extruder TARGET=0\nSET_HEATER_TEMPERATURE HEATER=heater_bed TARGET=0",
+        "load_filament": {
+          "gcode": "LOAD_FILAMENT",
+          "label": "Load"
+        },
+        "macro_1": {
+          "gcode": "HELIX_CLEAN_NOZZLE",
+          "label": "Clean Nozzle"
+        },
+        "macro_2": {
+          "gcode": "HELIX_BED_MESH_IF_NEEDED",
+          "label": "Bed Level"
+        },
+        "unload_filament": {
+          "gcode": "UNLOAD_FILAMENT",
+          "label": "Unload"
+        }
+      },
+      "extra_sensors": {},
+      "fans": {
+        "chamber": "fan_generic filter",
+        "exhaust": "",
+        "hotend": "heater_fan toolhead_cooling_fan",
+        "part": "fan"
+      },
+      "filament_sensors": {
+        "master_enabled": true,
+        "sensors": [
+          {
+            "enabled": true,
+            "klipper_name": "filament_switch_sensor filament_switch",
+            "role": "runout",
+            "type": "switch"
+          },
+          {
+            "enabled": true,
+            "klipper_name": "filament_motion_sensor filament_motion",
+            "role": "none",
+            "type": "motion"
+          }
+        ]
+      },
+      "hardware": {
+        "expected": [
+          "heater_bed",
+          "extruder",
+          "fan",
+          "heater_fan toolhead_cooling_fan",
+          "filament_switch_sensor filament_switch"
+        ],
+        "last_snapshot": {
+          "fans": [
+            "fan",
+            "heater_fan toolhead_cooling_fan",
+            "fan_generic Aux_Fan",
+            "controller_fan electronics_fan",
+            "controller_fan motor_fans",
+            "controller_fan octopus_stepper_fans",
+            "fan_generic filter"
+          ],
+          "filament_sensors": [
+            "filament_switch_sensor filament_switch",
+            "filament_motion_sensor filament_motion"
+          ],
+          "heaters": [
+            "heater_bed",
+            "extruder"
+          ],
+          "leds": [],
+          "sensors": [
+            "temperature_sensor EBB36_v1.2_T0",
+            "temperature_sensor Octopus_Pro_H723_V1.1",
+            "temperature_sensor raspberry_pi",
+            "tmc5160 stepper_x",
+            "tmc5160 stepper_y",
+            "temperature_sensor chamber"
+          ],
+          "timestamp": "2026-12-06T19:31:15Z"
+        },
+        "optional": []
+      },
+      "heaters": {
+        "bed": "heater_bed",
+        "hotend": "extruder"
+      },
+      "leds": {
+        "selected": [],
+        "strip": ""
+      },
+      "maintenance": {
+        "meters": {
+          "filter": {
+            "interval_h": 200,
+            "notified": false,
+            "used_h": 0.0
+          },
+          "nozzle": {
+            "interval_h": 500,
+            "notified": false,
+            "used_h": 0.0
+          },
+          "rails": {
+            "interval_h": 300,
+            "notified": false,
+            "used_h": 0.0
+          }
+        },
+        "total_h": 0.0
+      },
+      "moonraker_api_key": false,
+      "moonraker_host": "127.0.0.1",
+      "moonraker_port": 7125,
+      "panel_widgets": {
+        "home": {
+          "grid": "12x8",
+          "main_page_index": 0,
+          "next_page_id": 1,
+          "pages": [
+            {
+              "id": "main",
+              "widgets": [
+                {
+                  "col": 0,
+                  "colspan": 6,
+                  "enabled": true,
+                  "id": "print_status",
+                  "row": 4,
+                  "rowspan": 4
+                },
+                {
+                  "col": 10,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "fan_stack",
+                  "row": 0,
+                  "rowspan": 2
+                },
+                {
+                  "col": 10,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "temp_stack",
+                  "row": 2,
+                  "rowspan": 2
+                },
+                {
+                  "col": 8,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "filament",
+                  "row": 0,
+                  "rowspan": 2
+                },
+                {
+                  "col": 6,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "motion",
+                  "row": 0,
+                  "rowspan": 2
+                },
+                {
+                  "col": 8,
+                  "colspan": 4,
+                  "enabled": true,
+                  "id": "control_buttons",
+                  "row": 6,
+                  "rowspan": 2
+                },
+                {
+                  "col": 6,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "gcode_console",
+                  "row": 2,
+                  "rowspan": 2
+                },
+                {
+                  "col": 0,
+                  "colspan": 6,
+                  "config": {
+                    "follow_overlay": false,
+                    "sensors": [
+                      {
+                        "color": 16729156,
+                        "enabled": true,
+                        "name": "extruder"
+                      },
+                      {
+                        "color": 8962256,
+                        "enabled": true,
+                        "name": "heater_bed"
+                      },
+                      {
+                        "color": 10731148,
+                        "enabled": true,
+                        "name": "chamber"
+                      },
+                      {
+                        "color": 15453067,
+                        "enabled": false,
+                        "name": "temperature_sensor chamber"
+                      },
+                      {
+                        "color": 11833005,
+                        "enabled": false,
+                        "name": "temperature_sensor raspberry_pi"
+                      },
+                      {
+                        "color": 13666160,
+                        "enabled": false,
+                        "name": "tmc5160 stepper_x"
+                      },
+                      {
+                        "color": 6193580,
+                        "enabled": false,
+                        "name": "tmc5160 stepper_y"
+                      },
+                      {
+                        "color": 12542314,
+                        "enabled": false,
+                        "name": "temperature_sensor EBB36_v1.2_T0"
+                      },
+                      {
+                        "color": 16729156,
+                        "enabled": false,
+                        "name": "temperature_sensor Octopus_Pro_H723_V1.1"
+                      }
+                    ]
+                  },
+                  "enabled": true,
+                  "id": "temp_graph:1",
+                  "row": 0,
+                  "rowspan": 4
+                },
+                {
+                  "col": 6,
+                  "colspan": 4,
+                  "enabled": true,
+                  "id": "printer_image",
+                  "row": 4,
+                  "rowspan": 4
+                },
+                {
+                  "col": 11,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "led",
+                  "row": 4,
+                  "rowspan": 2
+                },
+                {
+                  "col": 10,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "temperature",
+                  "row": 4,
+                  "rowspan": 2
+                },
+                {
+                  "col": 9,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "bed_temperature",
+                  "row": 4,
+                  "rowspan": 2
+                },
+                {
+                  "col": -1,
+                  "colspan": 8,
+                  "enabled": true,
+                  "id": "tips",
+                  "row": -1,
+                  "rowspan": 4
+                },
+                {
+                  "col": 8,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "notifications",
+                  "row": 4,
+                  "rowspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "printer_name": "tri-zero",
+      "temp_sensors": {
+        "bed": "heater_bed",
+        "hotend": "extruder"
+      },
+      "type": "Voron 0.2",
+      "wizard_completed": true
+    },
+    "show_printer_switcher": false
+  },
+  "telemetry_enabled": false,
+  "theme": {
+    "preset": 0
+  },
+  "tour": {
+    "completed": true,
+    "last_seen_version": 2
+  },
+  "ui": {},
+  "wizard_completed": true
+}
