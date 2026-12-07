@@ -149,6 +149,8 @@ NetworkManager) can lock you out; have physical access.
   hosts (doomcube) have `/usr/sbin/iw` and use a udev rule (`070-wifi-powersave.rules`).
 - The governor can already be persisted by `/etc/default/cpufrequtils` (`GOVERNOR="performance"`, present on K3 and
   doomcube). Do not stack the `tmpfiles.d` rule on top; both set the same value but there should be one owner per host.
+- Stock images use `Storage=volatile` journald, so a host that drops off the network and is power cycled leaves no
+  system log. K3 has a capped persistent drop-in (`journald.conf.d/10-persistent.conf`); the script does not set it.
 - `rtk` can mangle `ls`/`grep` output when verifying over SSH; use `/bin/ls` or `/usr/bin/grep` if counts look wrong.
 - Rollback: restore `/boot/firmware/cmdline.txt.pre-tune` and `config.txt.pre-tune`, delete the four files the script
   writes (`cpu-affinity.conf` x2, `wifi-powersave-off.conf`, `cpu-governor.conf`), `systemctl daemon-reload`, reboot.
@@ -160,7 +162,7 @@ NetworkManager) can lock you out; have physical access.
 | vcore3 (rat-race) | | before 2026-10-19 | 2100 MHz, watercooled | `performance` set 2026-10-19 (was `ondemand`, moot under `force_turbo`) | Reference; klipper unit edited in place rather than a drop-in |
 | tri-zero (mini-trip) | Trixie | 2026-10-19 | 2000 MHz, heatsink+fan | `tmpfiles.d` (script) | Via `scripts/rpi-tune.sh --overclock` |
 | doomcube | Bullseye | 2026-10-19 | 2000 MHz, `over_voltage=6` | `cpufrequtils` | Already had isolation, `DefaultCPUAffinity`, `CPUAffinity=3` in the unit, udev Wi-Fi rule. Only `usbcore.autosuspend=-1` added by hand to `/boot/cmdline.txt` (backup `.pre-tune`). CAN toolhead |
-| K3D (k3) | Bookworm | 2026-10-19 | 1500 MHz stock (rev 1.1) | `cpufrequtils` | Via `scripts/rpi-tune.sh` without `--overclock` (script version before the governor change; governor was already `performance`). USB Beacon + main MCU; rebooted cleanly |
+| K3D (k3) | Bookworm | 2026-10-19 | 1500 MHz stock (rev 1.1) | `cpufrequtils` | Via `scripts/rpi-tune.sh` without `--overclock` (script version before the governor change; governor was already `performance`). USB Beacon + main MCU; rebooted cleanly. 2026-11-04: persistent journald added by hand (not by the script), see K3D `docs/host.md` |
 
 doomcube and K3D verified after reboot against the Verify block (isolated `3`, klippy `3`, moonraker `0-2`, autosuspend
 `-1`, `get_throttled` `0x0`, Klipper `ready`, all MCUs present). tri-zero and vcore3 were verified when applied.
