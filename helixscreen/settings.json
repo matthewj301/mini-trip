@@ -53,7 +53,7 @@
   "language": "en",
   "log_path": "/tmp/helixscreen.log",
   "motion": {
-    "jog_mode": 1
+    "jog_mode": 2
   },
   "printers": {
     "default": {
@@ -135,7 +135,7 @@
             "tmc5160 stepper_y",
             "temperature_sensor chamber"
           ],
-          "timestamp": "2026-12-06T19:31:15Z"
+          "timestamp": "2026-12-07T03:36:30Z"
         },
         "optional": []
       },
@@ -298,11 +298,11 @@
                   "colspan": 4,
                   "enabled": true,
                   "id": "printer_image",
-                  "row": 4,
+                  "row": 6,
                   "rowspan": 4
                 },
                 {
-                  "col": 11,
+                  "col": 10,
                   "colspan": 2,
                   "enabled": true,
                   "id": "led",
@@ -310,7 +310,7 @@
                   "rowspan": 2
                 },
                 {
-                  "col": 10,
+                  "col": 7,
                   "colspan": 2,
                   "enabled": true,
                   "id": "temperature",
@@ -334,7 +334,7 @@
                   "rowspan": 4
                 },
                 {
-                  "col": 8,
+                  "col": 6,
                   "colspan": 2,
                   "enabled": true,
                   "id": "notifications",
