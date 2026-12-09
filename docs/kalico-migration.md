@@ -152,3 +152,31 @@ choose on the first-run wizard. The polkit power-off/reboot rule failed to insta
 
 - Z: `stepper_z` = back motor, `stepper_z1` = front right, `stepper_z2` = front left (viewed from the front). Matches `[z_tilt]` `z_positions` order in `custom/probes/zeroclick.cfg`. All three move the bed the same way: (-) toward the toolhead, (+) away. Z directions are correct as configured (z2 has `!z0_dir_pin`).
 - XY: with the original pin assignment `G1 X10` went right but `G1 Y10` went forward, so the CoreXY A/B roles were mirrored. dir pins cannot fix that, so the X and Y driver slots are swapped in `custom/mcus/octopus-pro-h723.cfg` (`x_*` = MOTOR 1, `y_*` = MOTOR 0); `hardware.cfg` now uses the aliases and `printer.cfg` no longer sets `dir_pin`. Re-verify `G91` / `G1 X10` (right) and `G1 Y10` (back) after deploying, then sensorless homing.
+
+## Startup failures found on first print attempts (2026-12-08)
+
+- **Preflight fan check** (`custom/macros/preflight.cfg`): `printer.configfile.settings`
+  keys are lowercased (`fan_generic aux_fan`), while `printer[...]` objects keep the
+  config case. Any lookup in `cfg` built from a config name (`Aux_Fan`) must use `|lower`.
+  Without it every `PRINT_START` failed with "configured fan 'Aux_Fan' is unavailable".
+  Fixed in `b68cfd1`.
+- **Probe-operation return move** (`custom/macros/python/probe_operation.py`): `[z_tilt]`
+  `points` are nozzle coordinates (`use_probe_xy_offsets: false`, read from the live
+  config), so the front points sit exactly on `stepper_y` `position_min: 2`. The
+  `gcode_position` read back after Z-tilt can land a hair under 2.0, so the return `G1`
+  failed with "Move out of range: 115.000 2.000 20.000" after the probe was stowed.
+  Both XY moves are now clamped to `toolhead.axis_minimum/axis_maximum`. Deduced from the
+  live limits and `klippy.log` (Z-tilt converged on retry 5/10, then the return move
+  failed); not reproduced under motion. Fixed in `281dbdf`; confirm with a cold start,
+  since Z-tilt is the first motion in `PRINT_START`.
+- **Gotcha: never pin a commanded point exactly to an axis min/max.** Positions read back
+  from `gcode_position` (or computed from offsets) can differ from the commanded value by
+  float dust, and Klipper rejects anything outside `position_min`/`position_max` with no
+  tolerance. Leave a margin (about 0.5 mm) for probe points, park and dock coordinates, and
+  clamp any macro that re-issues a read-back position to `toolhead.axis_minimum/axis_maximum`.
+  Open instance: `[z_tilt]` `points` Y=2 sit exactly on `stepper_y` `position_min: 2`
+  (`custom/probes/zeroclick.cfg`); the clamp covers `_ZEROCLICK_OPERATION`, but Z-tilt's own
+  moves are untouched.
+- Moonraker on `tri-zero.local:7125` serves `printer/objects/query` and
+  `server/files/logs/klippy.log`, which is enough to check live limits and trace a failure
+  without SSH.
