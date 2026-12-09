@@ -18,7 +18,13 @@ try:
     for key, value in params.items():
         if key != 'COMMAND':
             arguments += ' %s=%s' % (key, value)
-    emit(command + arguments)
+    if command == '_Z_TILT_ADJUST_BASE' and not arguments:
+        # Coarse pass levels the bed; the fine pass then probes from a lower hop. One dock cycle for both.
+        tilt = printer['gcode_macro _PRINTER_VARS']
+        emit('%s RETRY_TOLERANCE=%s' % (command, tilt['ztilt_coarse_tolerance']))
+        emit('%s HORIZONTAL_MOVE_Z=%s' % (command, tilt['ztilt_fine_move_z']))
+    else:
+        emit(command + arguments)
     # Save the successful operation's result position, not its starting height.
     # In particular PROBE_CALIBRATE has now positioned the nozzle for manual probing.
     result = printer['gcode_move']['gcode_position']
