@@ -9,7 +9,7 @@
     "drm_device": "",
     "gcode_3d_rate": {
       "board": "unknown/4c/100bm/800x480/32bpp",
-      "rate": 6953.9140625,
+      "rate": 7888.55712890625,
       "version": "1.1.2 (c778a89)"
     },
     "gcode_render_mode": 0,
@@ -63,8 +63,8 @@
   "printers": {
     "default": {
       "bed_occupancy": {
-        "last_occupied": "{\"filename\":\"pa_pattern_120_3000_PLA_3m24s.gcode\",\"job_id\":\"000002\",\"object_height\":0.8,\"start_time\":1796752844.5584745}",
-        "outlines": "{\"filename\":\"pa_pattern_120_3000_PLA_3m24s.gcode\",\"objects\":[[[25.0,27.0],[93.0,27.0],[93.0,93.0],[25.0,93.0],[25.0,27.0]]]}"
+        "last_occupied": "{\"filename\":\"pa_pattern_350_20000_PLA_5m26s.gcode\",\"job_id\":\"000003\",\"object_height\":0.8,\"start_time\":1796855966.4607635}",
+        "outlines": "{\"filename\":\"pa_pattern_350_20000_PLA_5m26s.gcode\",\"objects\":[[[25.0,27.0],[93.0,27.0],[93.0,93.0],[25.0,93.0],[25.0,27.0]]]}"
       },
       "default_macros": {
         "cooldown": "SET_HEATER_TEMPERATURE HEATER=extruder TARGET=0\nSET_HEATER_TEMPERATURE HEATER=heater_bed TARGET=0",
@@ -144,7 +144,7 @@
             "tmc5160 stepper_y",
             "temperature_sensor chamber"
           ],
-          "timestamp": "2026-12-09T02:58:53Z"
+          "timestamp": "2026-12-10T00:49:25Z"
         },
         "optional": []
       },
@@ -161,20 +161,20 @@
           "filter": {
             "interval_h": 200,
             "notified": false,
-            "used_h": 0.0
+            "used_h": 0.01611111111111111
           },
           "nozzle": {
             "interval_h": 500,
             "notified": false,
-            "used_h": 0.0
+            "used_h": 0.01611111111111111
           },
           "rails": {
             "interval_h": 300,
             "notified": false,
-            "used_h": 0.0
+            "used_h": 0.01611111111111111
           }
         },
-        "total_h": 0.0
+        "total_h": 0.01611111111111111
       },
       "moonraker_api_key": false,
       "moonraker_host": "127.0.0.1",
