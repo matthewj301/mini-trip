@@ -20,8 +20,9 @@ Layout follows the fleet (K3D/Doomcube):
 - Persistence is `klipper-variables.cfg` (fresh install; legacy RatOS keys dropped). `mainsail.cfg` is not included
   (the fleet macros own PAUSE/RESUME/CANCEL_PRINT). KAMP is not used (fallback purge).
 - TMC Autotune is enabled. Shake&Tune (`~/klippain_shaketune`, linked into `klippy/extras`) is installed and
-  `custom/tuning/{shaketune,resonance}.cfg` are included (2026-12-17); the EBB36 build has the adxl345 driver. The
-  Octopus ADXL inherited from RatOS was removed.
+  `custom/tuning/shaketune.cfg` is included (2026-12-17). `resonance.cfg` stays disabled: the EBB36 build lacks the
+  adxl345 driver (`Unknown command: query_adxl345`, verified 2026-12-17) until it is reflashed with
+  `CONFIG_WANT_ADXL345=y`. The Octopus ADXL inherited from RatOS was removed.
 
 Installed-version checks (2026-10-19): Kalico parses the full config and compiles every template (69); `scripts/verify_migration.py`
 and the 11 recorder regressions pass on the host (they need the Pi's absolute `/home/pi/...` includes, so run them there from
