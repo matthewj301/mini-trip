@@ -4,7 +4,7 @@ The active `printer.cfg` now uses local Kalico configuration and Doomcube's
 reviewed lifecycle. RatOS is not loaded. This is an offline source migration;
 the rebuilt machine has not been commissioned or print-tested.
 
-## Install state (2026-10-14, host `pi@192.168.30.80`)
+## Install state (2026-10-14, host `pi@tri-zero.local`, 192.168.30.82 since DHCP moved it off .80)
 
 Kalico `v2026.10.00-98-ga6796621`, Moonraker, Mainsail and klipper_tmc_autotune are installed; Octopus Pro H723,
 EBB36 v1.2 and the Klipper Expander are Katapult-flashed and connected by USB. `~/printer_data/config` is a git checkout of this repo's `main` (set up 2026-10-19; the Pi has a GitHub deploy key). A daily
@@ -19,8 +19,9 @@ Layout follows the fleet (K3D/Doomcube):
 - `custom/fans/`, `custom/sensors/`, `custom/macros/`, `custom/tuning/`.
 - Persistence is `klipper-variables.cfg` (fresh install; legacy RatOS keys dropped). `mainsail.cfg` is not included
   (the fleet macros own PAUSE/RESUME/CANCEL_PRINT). KAMP is not used (fallback purge).
-- TMC Autotune is enabled. Shake&Tune is not installed. `custom/tuning/resonance.cfg` is disabled until the EBB36
-  firmware is rebuilt with `CONFIG_WANT_ADXL345=y`; the Octopus ADXL inherited from RatOS was removed.
+- TMC Autotune is enabled. Shake&Tune (`~/klippain_shaketune`, linked into `klippy/extras`) is installed and
+  `custom/tuning/{shaketune,resonance}.cfg` are included (2026-12-17); the EBB36 build has the adxl345 driver. The
+  Octopus ADXL inherited from RatOS was removed.
 
 Installed-version checks (2026-10-19): Kalico parses the full config and compiles every template (69); `scripts/verify_migration.py`
 and the 11 recorder regressions pass on the host (they need the Pi's absolute `/home/pi/...` includes, so run them there from
