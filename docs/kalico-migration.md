@@ -23,7 +23,9 @@ Layout follows the fleet (K3D/Doomcube):
   its update_manager is in `moonraker.conf` (2026-12-17). `resonance.cfg` and `shaketune.cfg` are included (S&T
   refuses to load without `[resonance_tester]`). The EBB36 was reflashed 2026-12-17 via katapult-helper (board
   `ebb36-gen1`) with `CONFIG_WANT_ADXL345=y` added to `~/printer_data/firmware_configs/ebb36_gen1.config`; the
-  pre-change config is `ebb36_gen1.config.bak-20261217-noadxl`. The Octopus ADXL inherited from RatOS was removed.
+  pre-change config is `ebb36_gen1.config.bak-20261217-noadxl`. First AXES_SHAPER_CALIBRATION (2026-12-17): Y MZV @ 55.8 Hz
+  (clean single 58.1 Hz peak, max accel 9160); X MZV @ 67.2 Hz is not trusted because the EBB36 mount is 45 deg off
+  (a new mount is to be printed; see `resonance.cfg`). The saved X MZV 77.2 / Y EI 73.6 are still the earlier build's values. The Octopus ADXL inherited from RatOS was removed.
 
 Installed-version checks (2026-10-19): Kalico parses the full config and compiles every template (69); `scripts/verify_migration.py`
 and the 11 recorder regressions pass on the host (they need the Pi's absolute `/home/pi/...` includes, so run them there from
